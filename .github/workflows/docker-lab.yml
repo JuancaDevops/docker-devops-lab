@@ -6,7 +6,7 @@ on:
       - main
 
 jobs:
-  docker-validation:
+  docker-build:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,8 +16,7 @@ jobs:
       - name: Show Docker version
         run: docker --version
 
-      - name: Show Docker Compose version
-        run: docker compose version
-
-      - name: List repository files
-        run: ls -la
+      - name: Build Docker Image
+        run: |
+          cd app
+          docker build -t juan-devops-nginx .
